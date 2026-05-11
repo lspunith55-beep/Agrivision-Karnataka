@@ -1,0 +1,3470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    AgriVision Karnataka - Smart Logistics
+  </title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- FONT AWESOME -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <!-- ====================================== -->
+  <!-- CSS -->
+  <!-- ====================================== -->
+
+  <style>
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+      font-family:'Poppins',sans-serif;
+
+      scroll-behavior:smooth;
+
+    }
+
+    body{
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.72),
+        rgba(0,0,0,0.84)
+      ),
+
+      url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      color:white;
+
+    }
+
+    /* ====================================== */
+    /* SCROLLBAR */
+    /* ====================================== */
+
+    ::-webkit-scrollbar{
+
+      width:10px;
+
+    }
+
+    ::-webkit-scrollbar-thumb{
+
+      background:#00BCD4;
+
+      border-radius:20px;
+
+    }
+
+    /* ====================================== */
+    /* PARTICLES */
+    /* ====================================== */
+
+    .particles{
+
+      position:fixed;
+
+      width:100%;
+      height:100%;
+
+      overflow:hidden;
+
+      z-index:-1;
+
+    }
+
+    .particles span{
+
+      position:absolute;
+
+      width:20px;
+      height:20px;
+
+      border-radius:50%;
+
+      background:
+      rgba(0,188,212,0.16);
+
+      animation:float 18s linear infinite;
+
+      bottom:-120px;
+
+    }
+
+    .particles span:nth-child(1){
+
+      left:10%;
+
+      width:28px;
+      height:28px;
+
+      animation-duration:16s;
+
+    }
+
+    .particles span:nth-child(2){
+
+      left:30%;
+
+      animation-duration:24s;
+
+    }
+
+    .particles span:nth-child(3){
+
+      left:50%;
+
+      width:34px;
+      height:34px;
+
+      animation-duration:20s;
+
+    }
+
+    .particles span:nth-child(4){
+
+      left:70%;
+
+      animation-duration:26s;
+
+    }
+
+    .particles span:nth-child(5){
+
+      left:90%;
+
+      width:30px;
+      height:30px;
+
+      animation-duration:18s;
+
+    }
+
+    @keyframes float{
+
+      0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+      }
+
+      10%{
+
+        opacity:1;
+
+      }
+
+      100%{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* NAVBAR */
+    /* ====================================== */
+
+    nav{
+
+      width:100%;
+
+      padding:20px 8%;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      position:sticky;
+
+      top:0;
+
+      z-index:1000;
+
+      background:
+      rgba(0,0,0,0.30);
+
+      backdrop-filter:blur(16px);
+
+      border-bottom:
+      1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .logo{
+
+      font-size:2rem;
+
+      font-weight:800;
+
+      color:#4dd0e1;
+
+    }
+
+    .nav-links{
+
+      display:flex;
+
+      gap:28px;
+
+      flex-wrap:wrap;
+
+    }
+
+    .nav-links a{
+
+      text-decoration:none;
+
+      color:white;
+
+      transition:0.35s;
+
+      font-weight:500;
+
+      position:relative;
+
+    }
+
+    .nav-links a:hover{
+
+      color:#4dd0e1;
+
+    }
+
+    .nav-links a::after{
+
+      content:"";
+
+      position:absolute;
+
+      left:0;
+      bottom:-6px;
+
+      width:0%;
+
+      height:2px;
+
+      background:#4dd0e1;
+
+      transition:0.35s;
+
+    }
+
+    .nav-links a:hover::after{
+
+      width:100%;
+
+    }
+
+    /* ====================================== */
+    /* HERO */
+    /* ====================================== */
+
+    .hero{
+
+      min-height:85vh;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      text-align:center;
+
+      padding:80px 8%;
+
+    }
+
+    .hero-content{
+
+      max-width:1100px;
+
+      animation:fadeUp 1.2s ease;
+
+    }
+
+    .hero-badge{
+
+      display:inline-block;
+
+      padding:14px 28px;
+
+      border-radius:50px;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(14px);
+
+      margin-bottom:30px;
+
+      color:#4dd0e1;
+
+      font-weight:600;
+
+    }
+
+    .hero h1{
+
+      font-size:5rem;
+
+      line-height:1.1;
+
+      font-weight:800;
+
+      margin-bottom:28px;
+
+    }
+
+    .gradient{
+
+    background:
+    linear-gradient(
+      90deg,
+      #00BCD4,
+      #4CAF50
+    );
+
+    background-clip:text;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    -webkit-text-fill-color:transparent;
+
+}
+    .hero p{
+
+      max-width:920px;
+
+      margin:auto;
+
+      font-size:1.15rem;
+
+      line-height:1.9;
+
+      color:#d8f3dc;
+
+      margin-bottom:40px;
+
+    }
+
+    .hero-buttons{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:24px;
+
+      flex-wrap:wrap;
+
+      margin-top:40px;
+
+    }
+
+    .hero-buttons a{
+
+      text-decoration:none;
+
+      padding:18px 34px;
+
+      border-radius:18px;
+
+      font-weight:700;
+
+      transition:0.35s;
+
+      font-size:1rem;
+
+    }
+
+    .primary-btn{
+
+      background:#00BCD4;
+
+      color:white;
+
+      box-shadow:
+      0 0 25px rgba(0,188,212,0.35);
+
+    }
+
+    .primary-btn:hover{
+
+      transform:translateY(-5px);
+
+      background:#0097A7;
+
+    }
+
+    .secondary-btn{
+
+      background:
+      rgba(255,255,255,0.08);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      color:white;
+
+      backdrop-filter:blur(14px);
+
+    }
+
+    .secondary-btn:hover{
+
+      transform:translateY(-5px);
+
+      background:
+      rgba(255,255,255,0.16);
+
+    }
+
+    /* ====================================== */
+    /* MAIN */
+    /* ====================================== */
+
+    .main-container{
+
+      padding:0 8% 80px;
+
+    }
+
+    /* ====================================== */
+    /* TITLES */
+    /* ====================================== */
+
+    .section-title{
+
+      margin-bottom:40px;
+
+    }
+
+    .section-title h2{
+
+      font-size:2.4rem;
+
+      margin-bottom:12px;
+
+    }
+
+    .section-title p{
+
+      color:#d8f3dc;
+
+      line-height:1.8;
+
+    }
+
+    /* ====================================== */
+    /* GRID */
+    /* ====================================== */
+
+    .dashboard-grid{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(300px,1fr));
+
+      gap:30px;
+
+    }
+
+    /* ====================================== */
+    /* GLASS CARD */
+    /* ====================================== */
+
+    .glass-card{
+
+      background:
+      rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(16px);
+
+      border-radius:28px;
+
+      padding:32px;
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+
+      animation:fadeUp 1s ease;
+
+      position:relative;
+
+      overflow:hidden;
+
+    }
+
+    .glass-card::before{
+
+      content:"";
+
+      position:absolute;
+
+      width:180px;
+      height:180px;
+
+      background:
+      rgba(255,255,255,0.04);
+
+      border-radius:50%;
+
+      top:-60px;
+      right:-60px;
+
+    }
+
+    .glass-card:hover{
+
+      transform:translateY(-8px);
+
+      box-shadow:
+      0 0 35px rgba(0,188,212,0.18);
+
+    }
+
+    .glass-card h3{
+
+      color:#4dd0e1;
+
+      margin-bottom:20px;
+
+      font-size:1.4rem;
+
+    }
+
+    .glass-card p{
+
+      line-height:1.8;
+
+      color:#d8f3dc;
+
+    }
+
+    /* ====================================== */
+    /* STATS */
+    /* ====================================== */
+
+    .stat-card{
+
+      text-align:center;
+
+    }
+
+    .stat-card h1{
+
+      font-size:3rem;
+
+      color:#4dd0e1;
+
+      margin-bottom:14px;
+
+    }
+
+    /* ====================================== */
+    /* ROUTE VISUAL */
+    /* ====================================== */
+
+    .route-line{
+
+      width:100%;
+
+      height:10px;
+
+      border-radius:20px;
+
+      background:
+      rgba(255,255,255,0.12);
+
+      overflow:hidden;
+
+      margin-top:22px;
+
+    }
+
+    .route-fill{
+
+      height:100%;
+
+      border-radius:20px;
+
+      background:
+      linear-gradient(
+        90deg,
+        #00BCD4,
+        #4CAF50
+      );
+
+      animation:pulseBar 2s infinite;
+
+    }
+
+    @keyframes pulseBar{
+
+      0%{
+        opacity:0.7;
+      }
+
+      50%{
+        opacity:1;
+      }
+
+      100%{
+        opacity:0.7;
+      }
+
+    }
+
+    /* ====================================== */
+    /* ALERT */
+    /* ====================================== */
+
+    .alert-box{
+
+      border-left:5px solid #00BCD4;
+
+      background:
+      linear-gradient(
+        90deg,
+        rgba(0,188,212,0.18),
+        rgba(76,175,80,0.12)
+      );
+
+    }
+
+    /* ====================================== */
+    /* ANIMATION */
+    /* ====================================== */
+
+    @keyframes fadeUp{
+
+      from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* MOBILE */
+    /* ====================================== */
+
+    @media(max-width:992px){
+
+      .hero h1{
+
+        font-size:3.8rem;
+
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+
+        flex-direction:column;
+
+        gap:20px;
+
+      }
+
+      .hero h1{
+
+        font-size:2.8rem;
+
+      }
+
+      .hero p{
+
+        font-size:1rem;
+
+      }
+
+      .section-title h2{
+
+        font-size:2rem;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ====================================== -->
+  <!-- PARTICLES -->
+  <!-- ====================================== -->
+
+  <div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- NAVBAR -->
+  <!-- ====================================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      🚛 AgriVision Logistics
+
+    </div>
+
+    <div class="nav-links">
+
+      <a href="index.html">
+        Home
+      </a>
+
+      <a href="farmer.html">
+        Farmer
+      </a>
+
+      <a href="buyer.html">
+        Buyer
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- ====================================== -->
+  <!-- HERO -->
+  <!-- ====================================== -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+
+        AI Powered Agricultural Logistics Intelligence
+
+      </div>
+
+      <h1>
+
+        🚛 Smart
+        <span class="gradient">
+          Logistics Optimization
+        </span>
+
+      </h1>
+
+      <p>
+
+        Advanced agricultural logistics ecosystem
+        connecting Karnataka farmers,
+        buyers,
+        vehicles,
+        routes,
+        and AI delivery optimization
+        into one intelligent transportation network.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <a
+          href="#logisticsDashboard"
+          class="primary-btn"
+        >
+          Explore Logistics
+        </a>
+
+        <a
+          href="#routeSystem"
+          class="secondary-btn"
+        >
+          View Route Intelligence
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ====================================== -->
+  <!-- MAIN -->
+  <!-- ====================================== -->
+
+  <div class="main-container">
+
+    <!-- ====================================== -->
+    <!-- STATS -->
+    <!-- ====================================== -->
+
+    <section id="logisticsDashboard">
+
+      <div class="section-title">
+
+        <h2>
+          📊 Logistics Intelligence Network
+        </h2>
+
+        <p>
+
+          AI-powered shared transportation
+          and agricultural delivery optimization.
+
+        </p>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="glass-card stat-card">
+
+          <h1>31</h1>
+
+          <p>
+            Karnataka District Routes
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>AI</h1>
+
+          <p>
+            Route Optimization Engine
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>28%</h1>
+
+          <p>
+            Fuel Cost Reduction
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>24/7</h1>
+
+          <p>
+            Smart Logistics Monitoring
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- ROUTES -->
+    <!-- ====================================== -->
+
+    <section
+      id="routeSystem"
+      style="margin-top:80px;"
+    >
+
+      <div class="section-title">
+
+        <h2>
+          🛣 Smart Route Intelligence
+        </h2>
+
+        <p>
+
+          Shared delivery optimization,
+          AI traffic analysis,
+          and vehicle intelligence system.
+
+        </p>
+
+      </div>
+
+      <div
+        class="dashboard-grid"
+        id="routeContainer"
+      ></div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- VEHICLE SYSTEM -->
+    <!-- ====================================== -->
+
+    <section style="margin-top:80px;">
+
+      <div class="section-title">
+
+        <h2>
+          🚚 Vehicle Intelligence System
+        </h2>
+
+        <p>
+
+          Smart vehicle allocation,
+          overload prevention,
+          and transportation matching.
+
+        </p>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="glass-card">
+
+          <h3>
+            🚛 Mini Truck
+          </h3>
+
+          <p>
+
+            Capacity:
+            2 Tons
+
+          </p>
+
+          <br>
+
+          <p>
+
+            Best For:
+            Vegetables & Fruits
+
+          </p>
+
+          <div class="route-line">
+
+            <div
+              class="route-fill"
+              style="width:82%;"
+            ></div>
+
+          </div>
+
+        </div>
+
+        <div class="glass-card">
+
+          <h3>
+            🚚 Shared Tempo
+          </h3>
+
+          <p>
+
+            Capacity:
+            1 Ton
+
+          </p>
+
+          <br>
+
+          <p>
+
+            Best For:
+            Nearby Shared Delivery
+
+          </p>
+
+          <div class="route-line">
+
+            <div
+              class="route-fill"
+              style="width:68%;"
+            ></div>
+
+          </div>
+
+        </div>
+
+        <div class="glass-card">
+
+          <h3>
+            🚜 Cargo Vehicle
+          </h3>
+
+          <p>
+
+            Capacity:
+            5 Tons
+
+          </p>
+
+          <br>
+
+          <p>
+
+            Best For:
+            Bulk Agricultural Transport
+
+          </p>
+
+          <div class="route-line">
+
+            <div
+              class="route-fill"
+              style="width:92%;"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- ALERT -->
+    <!-- ====================================== -->
+
+    <section style="margin-top:80px;">
+
+      <div class="glass-card alert-box">
+
+        <h3>
+          🔔 Smart Logistics Alert
+        </h3>
+
+        <p>
+
+          🚛 Shared logistics available
+          from Kolar to Bangalore route.
+
+        </p>
+
+        <br>
+
+        <p>
+
+          ⛽ AI predicts 31% fuel savings
+          using cooperative transportation.
+
+        </p>
+
+        <br>
+
+        <p>
+
+          🌧 Weather intelligence warning:
+          Possible delays near Mysore region.
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- JAVASCRIPT -->
+  <!-- ====================================== -->
+
+  <script>
+
+    // =========================================
+    // ROUTES DATABASE
+    // =========================================
+
+    const logisticsRoutes = [
+
+      {
+
+        from:"Kolar",
+        to:"Bangalore",
+
+        distance:68,
+
+        savings:"28%",
+
+        vehicle:"Mini Truck",
+
+        demand:"High"
+
+      },
+
+      {
+
+        from:"Mandya",
+        to:"Mysore",
+
+        distance:45,
+
+        savings:"22%",
+
+        vehicle:"Shared Tempo",
+
+        demand:"Medium"
+
+      },
+
+      {
+
+        from:"Tumkur",
+        to:"Bangalore",
+
+        distance:72,
+
+        savings:"31%",
+
+        vehicle:"Cargo Vehicle",
+
+        demand:"High"
+
+      },
+
+      {
+
+        from:"Hubli",
+        to:"Bangalore",
+
+        distance:410,
+
+        savings:"35%",
+
+        vehicle:"Bulk Transport Truck",
+
+        demand:"High"
+
+      }
+
+    ];
+
+    // =========================================
+    // RENDER ROUTES
+    // =========================================
+
+    function renderRoutes(){
+
+      const container =
+      document.getElementById(
+        "routeContainer"
+      );
+
+      container.innerHTML = "";
+
+      logisticsRoutes.forEach(route => {
+
+        container.innerHTML +=
+        `
+        <div class="glass-card">
+
+          <h3>
+
+            🚛 ${route.from}
+            →
+            ${route.to}
+
+          </h3>
+
+          <p>
+
+            📍 Distance:
+            ${route.distance} km
+
+          </p>
+
+          <br>
+
+          <p>
+
+            🚚 Vehicle:
+            ${route.vehicle}
+
+          </p>
+
+          <br>
+
+          <p>
+
+            💰 Shared Savings:
+            ${route.savings}
+
+          </p>
+
+          <br>
+
+          <p>
+
+            📈 Demand:
+            ${route.demand}
+
+          </p>
+
+          <div class="route-line">
+
+            <div
+              class="route-fill"
+              style="width:${route.distance / 5}%"
+            ></div>
+
+          </div>
+
+        </div>
+        `;
+
+      });
+
+    }
+
+    renderRoutes();
+
+  </script>
+
+</body>
+
+</html>
+
+
+
+<!-- ====================================== -->
+<!-- ADD BELOW ALERT SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="aiLogisticsEngine"
+  style="margin-top:90px;"
+>
+
+  <!-- ====================================== -->
+  <!-- TITLE -->
+  <!-- ====================================== -->
+
+  <div class="section-title">
+
+    <h2>
+      🤖 AI Logistics Optimization Engine
+    </h2>
+
+    <p>
+
+      Intelligent agricultural transportation system
+      combining AI route optimization,
+      overload prevention,
+      shared delivery matching,
+      urgency management,
+      and fuel efficiency analytics.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AI ENGINE GRID -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <!-- AI ROUTE -->
+
+    <div class="glass-card ai-card">
+
+      <h3>
+        🧠 AI Route Optimization
+      </h3>
+
+      <p>
+
+        🚛 Smart Route Matching:
+        Active
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📍 Traffic Intelligence:
+        Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🌧 Weather-Aware Routing:
+        Live
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⛽ Fuel Optimization:
+        31% Savings
+
+      </p>
+
+      <div class="route-line">
+
+        <div
+          class="route-fill"
+          style="width:91%;"
+        ></div>
+
+      </div>
+
+    </div>
+
+    <!-- OVERLOAD -->
+
+    <div class="glass-card ai-card">
+
+      <h3>
+        ⚖ Vehicle Capacity Intelligence
+      </h3>
+
+      <p>
+
+        🚚 Overload Detection:
+        Active
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📦 Smart Load Balancing:
+        Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🤝 Shared Logistics Matching:
+        Running
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📈 Delivery Efficiency:
+        Optimized
+
+      </p>
+
+      <div class="route-line">
+
+        <div
+          class="route-fill"
+          style="width:88%;"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DELIVERY ENGINE -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🚛 Smart Delivery Intelligence
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="deliveryContainer"
+    ></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SHARED LOGISTICS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🤝 Shared Logistics Optimization
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🚛 Kolar → Bangalore
+        </h3>
+
+        <p>
+
+          Shared vehicle available
+          with 28% fuel savings.
+
+        </p>
+
+        <br>
+
+        <p>
+
+          📦 Compatible Crops:
+          Tomato, Onion
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🚚 Mandya → Mysore
+        </h3>
+
+        <p>
+
+          AI detected cooperative
+          delivery opportunity.
+
+        </p>
+
+        <br>
+
+        <p>
+
+          💰 Logistics cost reduced.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🚜 Tumkur → Bangalore
+        </h3>
+
+        <p>
+
+          Smart route merging
+          enabled for bulk delivery.
+
+        </p>
+
+        <br>
+
+        <p>
+
+          📈 High demand route.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- URGENCY SYSTEM -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card urgency-box"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      ⚡ Emergency Delivery Intelligence
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🚨 Emergency Crop Route
+        </h3>
+
+        <p>
+
+          Fastest logistics route
+          recommended for freshness-sensitive crops.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🧊 Freshness Protection
+        </h3>
+
+        <p>
+
+          AI predicts spoilage risk
+          during transportation delays.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          ⏱ Delivery Priority
+        </h3>
+
+        <p>
+
+          Emergency agricultural delivery
+          queue optimization enabled.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AI RECOMMENDATIONS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card recommendation-box"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🤖 AI Logistics Recommendations
+
+    </h3>
+
+    <div id="recommendationContainer"></div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .ai-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .ai-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    background:
+    rgba(0,188,212,0.06);
+
+    border-radius:50%;
+
+    top:-100px;
+    right:-100px;
+
+  }
+
+  .mini-card{
+
+    padding:24px;
+
+  }
+
+  .urgency-box{
+
+    border-left:5px solid orange;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(255,152,0,0.18),
+      rgba(255,87,34,0.10)
+    );
+
+  }
+
+  .recommendation-box{
+
+    border-left:5px solid #4CAF50;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(76,175,80,0.15),
+      rgba(0,188,212,0.10)
+    );
+
+  }
+
+  .recommendation-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:18px;
+
+    line-height:1.8;
+
+  }
+
+  .high-priority{
+
+    color:#ff8a80;
+
+    font-weight:700;
+
+  }
+
+  .medium-priority{
+
+    color:#FFD54F;
+
+    font-weight:700;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // DELIVERY DATABASE
+  // =========================================
+
+  const deliveryData = [
+
+    {
+
+      route:"Kolar → Bangalore",
+
+      vehicle:"Mini Truck",
+
+      capacity:"2 Tons",
+
+      utilization:"84%",
+
+      urgency:"High",
+
+      fuelSavings:"28%"
+
+    },
+
+    {
+
+      route:"Mandya → Mysore",
+
+      vehicle:"Shared Tempo",
+
+      capacity:"1 Ton",
+
+      utilization:"67%",
+
+      urgency:"Medium",
+
+      fuelSavings:"22%"
+
+    },
+
+    {
+
+      route:"Tumkur → Bangalore",
+
+      vehicle:"Cargo Vehicle",
+
+      capacity:"5 Tons",
+
+      utilization:"91%",
+
+      urgency:"High",
+
+      fuelSavings:"35%"
+
+    }
+
+  ];
+
+  // =========================================
+  // RENDER DELIVERY SYSTEM
+  // =========================================
+
+  function renderDelivery(){
+
+    const container =
+    document.getElementById(
+      "deliveryContainer"
+    );
+
+    container.innerHTML = "";
+
+    deliveryData.forEach(delivery => {
+
+      container.innerHTML +=
+      `
+      <div class="glass-card">
+
+        <h3>
+
+          🚛 ${delivery.route}
+
+        </h3>
+
+        <p>
+
+          🚚 Vehicle:
+          ${delivery.vehicle}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          📦 Capacity:
+          ${delivery.capacity}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          ⚖ Utilization:
+          ${delivery.utilization}
+
+        </p>
+
+        <br>
+
+        <p class="
+          ${
+            delivery.urgency === "High"
+            ? "high-priority"
+            : "medium-priority"
+          }
+        ">
+
+          ⚡ ${delivery.urgency} Priority
+
+        </p>
+
+        <br>
+
+        <p>
+
+          ⛽ Fuel Savings:
+          ${delivery.fuelSavings}
+
+        </p>
+
+        <div class="route-line">
+
+          <div
+            class="route-fill"
+            style="width:${delivery.utilization};"
+          ></div>
+
+        </div>
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderDelivery();
+
+  // =========================================
+  // AI RECOMMENDATIONS
+  // =========================================
+
+  function renderRecommendations(){
+
+    const container =
+    document.getElementById(
+      "recommendationContainer"
+    );
+
+    container.innerHTML = "";
+
+    const recommendations = [
+
+      "🚛 AI recommends shared logistics for Kolar to Bangalore route to reduce delivery costs.",
+
+      "⛽ Fuel optimization can reduce transportation expenses by 31% this week.",
+
+      "🌧 Weather intelligence predicts possible delays near Mysore routes.",
+
+      "📈 Bangalore demand surge detected for vegetable transportation.",
+
+      "🤝 Cooperative transportation available for nearby farmers."
+
+    ];
+
+    recommendations.forEach(item => {
+
+      container.innerHTML +=
+      `
+      <div class="recommendation-item">
+
+        ${item}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderRecommendations();
+
+</script>
+
+
+
+
+
+<!-- ====================================== -->
+<!-- ADD BELOW aiLogisticsEngine SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="trackingAnalytics"
+  style="margin-top:90px;"
+>
+
+  <!-- ====================================== -->
+  <!-- TITLE -->
+  <!-- ====================================== -->
+
+  <div class="section-title">
+
+    <h2>
+      📊 Logistics Tracking & Sustainability Intelligence
+    </h2>
+
+    <p>
+
+      Real-time agricultural logistics monitoring,
+      sustainability analytics,
+      smart delivery tracking,
+      operational intelligence,
+      and future-ready AI transportation systems.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- TRACKING GRID -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <!-- DELIVERY TRACKING -->
+
+    <div class="glass-card tracking-card">
+
+      <h3>
+        🚛 Live Delivery Tracking
+      </h3>
+
+      <p>
+
+        📍 Route:
+        Kolar → Bangalore
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🚚 Vehicle:
+        Mini Truck
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⏱ Estimated Arrival:
+        2h 15m
+
+      </p>
+
+      <div class="tracking-bar">
+
+        <div
+          class="tracking-fill"
+          style="width:72%;"
+        ></div>
+
+      </div>
+
+      <p
+        style="
+          margin-top:18px;
+          color:#4dd0e1;
+        "
+      >
+
+        Delivery Progress: 72%
+
+      </p>
+
+    </div>
+
+    <!-- DRIVER PERFORMANCE -->
+
+    <div class="glass-card tracking-card">
+
+      <h3>
+        👨‍✈ Driver Performance Intelligence
+      </h3>
+
+      <p>
+
+        ⭐ Driver Reliability:
+        94%
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🚛 Successful Deliveries:
+        184
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⛽ Fuel Efficiency:
+        Optimized
+
+      </p>
+
+      <div class="tracking-bar">
+
+        <div
+          class="tracking-fill"
+          style="width:94%;"
+        ></div>
+
+      </div>
+
+      <p
+        style="
+          margin-top:18px;
+          color:#4CAF50;
+        "
+      >
+
+        AI Driver Trust Score Active
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- ANALYTICS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card analytics-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      📈 Logistics Analytics Dashboard
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card analytics-mini">
+
+        <h1>
+          31%
+        </h1>
+
+        <p>
+          Fuel Savings
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card analytics-mini">
+
+        <h1>
+          28%
+        </h1>
+
+        <p>
+          Shared Logistics Reduction
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card analytics-mini">
+
+        <h1>
+          94%
+        </h1>
+
+        <p>
+          Delivery Success Rate
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card analytics-mini">
+
+        <h1>
+          22%
+        </h1>
+
+        <p>
+          Cost Optimization
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SUSTAINABILITY -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card sustainability-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🌍 Sustainability Intelligence Engine
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          ♻ Carbon Reduction
+        </h3>
+
+        <p>
+
+          Shared transportation significantly reduces
+          agricultural delivery emissions.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          ⛽ Fuel Efficiency
+        </h3>
+
+        <p>
+
+          AI route optimization lowers
+          transportation fuel usage across Karnataka.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🌱 Waste Reduction
+        </h3>
+
+        <p>
+
+          Emergency logistics intelligence minimizes
+          agricultural spoilage during transportation.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- NOTIFICATIONS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card notification-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🔔 Smart Logistics Notification Center
+
+    </h3>
+
+    <div id="logisticsNotificationContainer"></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- FUTURE AI -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card future-ai-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🚀 Future AI Logistics Technologies
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🛰 AI Traffic Forecasting
+        </h3>
+
+        <p>
+
+          Future predictive route intelligence
+          using traffic and weather forecasting.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🚁 Drone Logistics Integration
+        </h3>
+
+        <p>
+
+          Drone-assisted agricultural
+          emergency transportation architecture.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🧠 Predictive Delivery AI
+        </h3>
+
+        <p>
+
+          AI-powered delivery timing,
+          route congestion,
+          and demand forecasting systems.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .tracking-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .tracking-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    background:
+    rgba(0,188,212,0.05);
+
+    border-radius:50%;
+
+    top:-100px;
+    right:-100px;
+
+  }
+
+  .tracking-bar{
+
+    width:100%;
+
+    height:18px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:25px;
+
+  }
+
+  .tracking-fill{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #00BCD4,
+      #4CAF50
+    );
+
+    animation:pulseBar 2s infinite;
+
+  }
+
+  .analytics-panel{
+
+    border-left:5px solid #00BCD4;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(0,188,212,0.15),
+      rgba(76,175,80,0.08)
+    );
+
+  }
+
+  .analytics-mini{
+
+    text-align:center;
+
+  }
+
+  .analytics-mini h1{
+
+    font-size:3rem;
+
+    color:#4dd0e1;
+
+    margin-bottom:12px;
+
+  }
+
+  .sustainability-panel{
+
+    border-left:5px solid #4CAF50;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(76,175,80,0.15),
+      rgba(0,188,212,0.08)
+    );
+
+  }
+
+  .notification-panel{
+
+    border-left:5px solid orange;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(255,152,0,0.15),
+      rgba(255,87,34,0.08)
+    );
+
+  }
+
+  .notification-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:18px;
+
+    line-height:1.8;
+
+  }
+
+  .future-ai-panel{
+
+    border-left:5px solid #9C27B0;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(156,39,176,0.14),
+      rgba(0,188,212,0.08)
+    );
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // LOGISTICS NOTIFICATIONS
+  // =========================================
+
+  function renderLogisticsNotifications(){
+
+    const container =
+    document.getElementById(
+      "logisticsNotificationContainer"
+    );
+
+    container.innerHTML = "";
+
+    const notifications = [
+
+      "🚛 Shared transport opportunity detected for Bangalore vegetable routes.",
+
+      "⛽ AI predicts 31% fuel savings through route optimization.",
+
+      "🌧 Weather alert: Possible logistics delays near Mysore region.",
+
+      "📈 High transportation demand detected for Bangalore markets.",
+
+      "🤝 Cooperative delivery route available from Tumkur.",
+
+      "⚡ Emergency freshness delivery route activated."
+
+    ];
+
+    notifications.forEach(notification => {
+
+      container.innerHTML +=
+      `
+      <div class="notification-item">
+
+        ${notification}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderLogisticsNotifications();
+
+</script>
+
+<!-- ====================================== -->
+<!-- ADD BELOW trackingAnalytics SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="driverOperations"
+  style="margin-top:90px;"
+>
+
+  <!-- ====================================== -->
+  <!-- TITLE -->
+  <!-- ====================================== -->
+
+  <div class="section-title">
+
+    <h2>
+      🚚 Driver Operations Ecosystem
+    </h2>
+
+    <p>
+
+      Smart agricultural delivery management system
+      for logistics partners,
+      transportation intelligence,
+      earnings analytics,
+      and operational delivery workflows.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DRIVER REGISTRATION -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <div class="glass-card driver-register-card">
+
+      <h3>
+        📝 Driver Registration
+      </h3>
+
+      <!-- NAME -->
+
+      <input
+        type="text"
+        id="driverName"
+        placeholder="Driver Full Name"
+      >
+
+      <!-- PHONE -->
+
+      <input
+        type="number"
+        id="driverPhone"
+        placeholder="Mobile Number"
+      >
+
+      <!-- DISTRICT -->
+
+      <select id="driverDistrict">
+
+        <option value="">
+          Select District
+        </option>
+
+        <option>Bangalore Urban</option>
+        <option>Kolar</option>
+        <option>Mysore</option>
+        <option>Mandya</option>
+        <option>Tumkur</option>
+        <option>Hubli</option>
+
+      </select>
+
+      <!-- VEHICLE -->
+
+      <select id="vehicleType">
+
+        <option value="">
+          Vehicle Type
+        </option>
+
+        <option>Mini Truck</option>
+        <option>Shared Tempo</option>
+        <option>Cargo Vehicle</option>
+        <option>Bulk Transport Truck</option>
+
+      </select>
+
+      <!-- VEHICLE NUMBER -->
+
+      <input
+        type="text"
+        id="vehicleNumber"
+        placeholder="Vehicle Number"
+      >
+
+      <!-- ROUTE -->
+
+      <input
+        type="text"
+        id="routePreference"
+        placeholder="Preferred Route"
+      >
+
+      <!-- BUTTON -->
+
+      <button
+        class="driver-btn"
+        onclick="registerDriver()"
+      >
+        🚛 Register Driver
+      </button>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- DRIVER ANALYTICS -->
+    <!-- ====================================== -->
+
+    <div class="glass-card earnings-card">
+
+      <h3>
+        💰 Driver Earnings Intelligence
+      </h3>
+
+      <div class="earnings-widget">
+
+        <h1 id="totalDriverEarnings">
+          ₹0
+        </h1>
+
+        <p>
+          Total Earnings
+        </p>
+
+      </div>
+
+      <br>
+
+      <p>
+
+        ⛽ Fuel Optimization Bonus:
+        Active
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🤝 Shared Logistics Incentive:
+        Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⭐ Driver Trust Score:
+        94%
+
+      </p>
+
+      <div class="tracking-bar">
+
+        <div
+          class="tracking-fill"
+          style="width:94%;"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AVAILABLE DELIVERIES -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      📦 Available Deliveries
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="deliveryOrdersContainer"
+    ></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- ACTIVE DELIVERY -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card active-delivery-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🚛 Active Delivery Workflow
+
+    </h3>
+
+    <div class="workflow-container">
+
+      <div class="workflow-step active-step">
+
+        Buyer Order Placed
+
+      </div>
+
+      <div class="workflow-step active-step">
+
+        AI Route Matched
+
+      </div>
+
+      <div class="workflow-step active-step">
+
+        Driver Accepted
+
+      </div>
+
+      <div class="workflow-step">
+
+        Pickup Completed
+
+      </div>
+
+      <div class="workflow-step">
+
+        Delivery Completed
+
+      </div>
+
+      <div class="workflow-step">
+
+        Payment Released
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DRIVER TRUST -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      ⭐ Driver Trust & Reliability System
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          184
+        </h1>
+
+        <p>
+          Successful Deliveries
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          94%
+        </h1>
+
+        <p>
+          Reliability Score
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          4.8★
+        </h1>
+
+        <p>
+          Driver Rating
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          31%
+        </h1>
+
+        <p>
+          Fuel Savings Contribution
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SMART ALERTS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card driver-alert-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🔔 Driver Operations Alerts
+
+    </h3>
+
+    <div id="driverAlertContainer"></div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .driver-register-card input,
+  .driver-register-card select{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    color:white;
+
+    outline:none;
+
+    font-size:1rem;
+
+  }
+
+  .driver-register-card input::placeholder{
+
+    color:#d8f3dc;
+
+  }
+
+  .driver-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #00BCD4,
+      #4CAF50
+    );
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.35s;
+
+  }
+
+  .driver-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 25px rgba(0,188,212,0.25);
+
+  }
+
+  .earnings-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .earnings-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    background:
+    rgba(76,175,80,0.08);
+
+    border-radius:50%;
+
+    top:-100px;
+    right:-100px;
+
+  }
+
+  .earnings-widget{
+
+    text-align:center;
+
+    margin-top:20px;
+
+  }
+
+  .earnings-widget h1{
+
+    font-size:3.5rem;
+
+    color:#80ed99;
+
+    margin-bottom:14px;
+
+  }
+
+  .delivery-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .delivery-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-radius:50%;
+
+    right:-40px;
+    bottom:-40px;
+
+  }
+
+  .delivery-btns{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:25px;
+
+    flex-wrap:wrap;
+
+  }
+
+  .accept-btn{
+
+    flex:1;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#4CAF50;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+  }
+
+  .reject-btn{
+
+    flex:1;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#F44336;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+  }
+
+  .workflow-container{
+
+    display:flex;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+  }
+
+  .workflow-step{
+
+    flex:1;
+
+    min-width:180px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+  }
+
+  .active-step{
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(76,175,80,0.25),
+      rgba(0,188,212,0.20)
+    );
+
+    border:
+    1px solid rgba(76,175,80,0.35);
+
+  }
+
+  .driver-alert-panel{
+
+    border-left:5px solid #00BCD4;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(0,188,212,0.15),
+      rgba(76,175,80,0.08)
+    );
+
+  }
+
+  .driver-alert-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:18px;
+
+    line-height:1.8;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // DRIVER DATABASE
+  // =========================================
+
+  let drivers =
+  JSON.parse(
+    localStorage.getItem("drivers")
+  ) || [];
+
+  // =========================================
+  // REGISTER DRIVER
+  // =========================================
+
+  function registerDriver(){
+
+    const driver = {
+
+      name:
+      document.getElementById(
+        "driverName"
+      ).value,
+
+      phone:
+      document.getElementById(
+        "driverPhone"
+      ).value,
+
+      district:
+      document.getElementById(
+        "driverDistrict"
+      ).value,
+
+      vehicle:
+      document.getElementById(
+        "vehicleType"
+      ).value,
+
+      vehicleNumber:
+      document.getElementById(
+        "vehicleNumber"
+      ).value,
+
+      route:
+      document.getElementById(
+        "routePreference"
+      ).value
+
+    };
+
+    if(
+
+      !driver.name ||
+      !driver.phone ||
+      !driver.district ||
+      !driver.vehicle
+
+    ){
+
+      alert(
+        "Please fill all required fields."
+      );
+
+      return;
+
+    }
+
+    drivers.push(driver);
+
+    localStorage.setItem(
+      "drivers",
+      JSON.stringify(drivers)
+    );
+
+    alert(
+      "Driver Registered Successfully"
+    );
+
+  }
+
+  // =========================================
+  // AVAILABLE DELIVERIES
+  // =========================================
+
+  const deliveryOrders = [
+
+    {
+
+      route:"Kolar → Bangalore",
+
+      crop:"Tomato",
+
+      quantity:"500 Kg",
+
+      payment:"₹4,500",
+
+      urgency:"High"
+
+    },
+
+    {
+
+      route:"Mandya → Mysore",
+
+      crop:"Onion",
+
+      quantity:"300 Kg",
+
+      payment:"₹2,800",
+
+      urgency:"Medium"
+
+    },
+
+    {
+
+      route:"Tumkur → Bangalore",
+
+      crop:"Potato",
+
+      quantity:"1 Ton",
+
+      payment:"₹7,200",
+
+      urgency:"High"
+
+    }
+
+  ];
+
+  // =========================================
+  // RENDER DELIVERIES
+  // =========================================
+
+  function renderDriverDeliveries(){
+
+    const container =
+    document.getElementById(
+      "deliveryOrdersContainer"
+    );
+
+    container.innerHTML = "";
+
+    deliveryOrders.forEach(order => {
+
+      container.innerHTML +=
+      `
+      <div class="glass-card delivery-card">
+
+        <h3>
+
+          🚛 ${order.route}
+
+        </h3>
+
+        <p>
+
+          🌾 Crop:
+          ${order.crop}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          📦 Quantity:
+          ${order.quantity}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          💰 Delivery Earnings:
+          ${order.payment}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          ⚡ Priority:
+          ${order.urgency}
+
+        </p>
+
+        <div class="delivery-btns">
+
+          <button
+            class="accept-btn"
+            onclick="acceptDelivery('${order.route}')"
+          >
+
+            Accept
+
+          </button>
+
+          <button
+            class="reject-btn"
+          >
+
+            Reject
+
+          </button>
+
+        </div>
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderDriverDeliveries();
+
+  // =========================================
+  // ACCEPT DELIVERY
+  // =========================================
+
+  function acceptDelivery(route){
+
+    alert(
+      `Delivery Accepted for ${route}`
+    );
+
+    let earnings =
+    localStorage.getItem(
+      "driverEarnings"
+    ) || 0;
+
+    earnings =
+    Number(earnings) + 4500;
+
+    localStorage.setItem(
+      "driverEarnings",
+      earnings
+    );
+
+    renderDriverEarnings();
+
+  }
+
+  // =========================================
+  // DRIVER EARNINGS
+  // =========================================
+
+  function renderDriverEarnings(){
+
+    const earnings =
+    localStorage.getItem(
+      "driverEarnings"
+    ) || 0;
+
+    document.getElementById(
+      "totalDriverEarnings"
+    ).innerHTML =
+    `₹${earnings}`;
+
+  }
+
+  renderDriverEarnings();
+
+  // =========================================
+  // DRIVER ALERTS
+  // =========================================
+
+  function renderDriverAlerts(){
+
+    const container =
+    document.getElementById(
+      "driverAlertContainer"
+    );
+
+    container.innerHTML = "";
+
+    const alerts = [
+
+      "🚛 Shared delivery route available for Bangalore markets.",
+
+      "⛽ AI recommends cooperative transport for fuel savings.",
+
+      "🌧 Weather warning detected near Mysore route.",
+
+      "📈 High demand transportation request detected.",
+
+      "⚡ Emergency freshness delivery activated."
+
+    ];
+
+    alerts.forEach(alertItem => {
+
+      container.innerHTML +=
+      `
+      <div class="driver-alert-item">
+
+        ${alertItem}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderDriverAlerts();
+
+</script>
+
+</body>
+</html>

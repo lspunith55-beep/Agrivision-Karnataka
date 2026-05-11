@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    AgriVision Karnataka
+  </title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+      font-family:'Poppins',sans-serif;
+
+    }
+
+    body{
+
+      width:100%;
+      height:100vh;
+
+      overflow:hidden;
+
+      background:black;
+
+      position:relative;
+
+      display:flex;
+
+      justify-content:center;
+      align-items:center;
+
+    }
+
+    /* ====================================== */
+    /* SPLASH IMAGE */
+    /* ====================================== */
+
+    .splash-image{
+
+      position:absolute;
+
+      width:100%;
+      height:100%;
+
+      object-fit:contain;
+
+      object-position:center;
+
+      background:black;
+
+    }
+
+    /* ====================================== */
+    /* OVERLAY */
+    /* ====================================== */
+
+    .overlay{
+
+      position:absolute;
+
+      width:100%;
+      height:100%;
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.08),
+        rgba(0,0,0,0.18)
+      );
+
+      z-index:2;
+
+    }
+
+    /* ====================================== */
+    /* LOADING SECTION */
+    /* ====================================== */
+
+    .loading-container{
+
+      position:absolute;
+
+      bottom:11%;
+
+      left:50%;
+
+      transform:translateX(-50%);
+
+      width:38%;
+
+      z-index:10;
+
+      text-align:center;
+
+    }
+
+    /* ====================================== */
+    /* LOADING TEXT */
+    /* ====================================== */
+
+    .loading-text{
+
+      color:white;
+
+      font-size:0.9rem;
+
+      letter-spacing:3px;
+
+      margin-bottom:16px;
+
+      text-shadow:
+      0 0 12px rgba(0,0,0,0.8);
+
+      animation:pulseText 2s infinite;
+
+    }
+
+    @keyframes pulseText{
+
+      0%{
+
+        opacity:0.7;
+
+      }
+
+      50%{
+
+        opacity:1;
+
+      }
+
+      100%{
+
+        opacity:0.7;
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* LOADER */
+    /* ====================================== */
+
+    .loader{
+
+      width:100%;
+
+      height:10px;
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(10px);
+
+      box-shadow:
+      0 0 12px rgba(255,255,255,0.08);
+
+    }
+
+    .loader-fill{
+
+      width:0%;
+
+      height:100%;
+
+      border-radius:30px;
+
+      background:
+      linear-gradient(
+        90deg,
+        #FFD54F,
+        #b7ff5e,
+        #4CAF50
+      );
+
+      box-shadow:
+      0 0 18px rgba(255,193,7,0.45);
+
+      animation:loading 6s forwards;
+
+    }
+
+    @keyframes loading{
+
+      from{
+
+        width:0%;
+
+      }
+
+      to{
+
+        width:100%;
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* MOBILE */
+    /* ====================================== */
+
+    @media(max-width:768px){
+
+      .splash-image{
+
+        object-fit:cover;
+
+      }
+
+      .loading-container{
+
+        width:72%;
+
+        bottom:10%;
+
+      }
+
+      .loading-text{
+
+        font-size:0.7rem;
+
+        letter-spacing:2px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ====================================== -->
+  <!-- SPLASH IMAGE -->
+  <!-- ====================================== -->
+
+  <img
+    src="elite-splash.png"
+    class="splash-image"
+  >
+
+  <!-- ====================================== -->
+  <!-- OVERLAY -->
+  <!-- ====================================== -->
+
+  <div class="overlay"></div>
+
+  <!-- ====================================== -->
+  <!-- LOADING -->
+  <!-- ====================================== -->
+
+  <div class="loading-container">
+
+    <div class="loading-text">
+
+      INITIATING FUTURE OF AGRICULTURE WITH AI...
+
+    </div>
+
+    <div class="loader">
+
+      <div class="loader-fill"></div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SCRIPT -->
+  <!-- ====================================== -->
+
+  <script>
+
+    setTimeout(() => {
+
+      window.location.href =
+      "index.html";
+
+    },6500);
+
+  </script>
+
+</body>
+
+</html>

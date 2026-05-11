@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    AgriVision Karnataka - Farmer Portal
+  </title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- FONT AWESOME -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <!-- ====================================== -->
+  <!-- CSS -->
+  <!-- ====================================== -->
+
+  <style>
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+      font-family:'Poppins',sans-serif;
+
+      scroll-behavior:smooth;
+
+    }
+
+    body{
+
+      background:
+      linear-gradient(
+        rgba(0,0,0,0.72),
+        rgba(0,0,0,0.82)
+      ),
+
+      url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      color:white;
+
+    }
+
+    /* ====================================== */
+    /* SCROLLBAR */
+    /* ====================================== */
+
+    ::-webkit-scrollbar{
+
+      width:10px;
+
+    }
+
+    ::-webkit-scrollbar-thumb{
+
+      background:#4CAF50;
+
+      border-radius:20px;
+
+    }
+
+    /* ====================================== */
+    /* FLOATING PARTICLES */
+    /* ====================================== */
+
+    .particles{
+
+      position:fixed;
+
+      width:100%;
+      height:100%;
+
+      overflow:hidden;
+
+      z-index:-1;
+
+    }
+
+    .particles span{
+
+      position:absolute;
+
+      width:22px;
+      height:22px;
+
+      border-radius:50%;
+
+      background:
+      rgba(76,175,80,0.16);
+
+      animation:float 18s linear infinite;
+
+      bottom:-150px;
+
+    }
+
+    .particles span:nth-child(1){
+
+      left:10%;
+
+      width:28px;
+      height:28px;
+
+      animation-duration:16s;
+
+    }
+
+    .particles span:nth-child(2){
+
+      left:30%;
+
+      animation-duration:24s;
+
+    }
+
+    .particles span:nth-child(3){
+
+      left:50%;
+
+      width:35px;
+      height:35px;
+
+      animation-duration:20s;
+
+    }
+
+    .particles span:nth-child(4){
+
+      left:70%;
+
+      animation-duration:26s;
+
+    }
+
+    .particles span:nth-child(5){
+
+      left:90%;
+
+      width:30px;
+      height:30px;
+
+      animation-duration:18s;
+
+    }
+
+    @keyframes float{
+
+      0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+
+      }
+
+      10%{
+
+        opacity:1;
+
+      }
+
+      100%{
+
+        transform:
+        translateY(-120vh)
+        rotate(360deg);
+
+        opacity:0;
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* NAVBAR */
+    /* ====================================== */
+
+    nav{
+
+      width:100%;
+
+      padding:20px 8%;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      position:sticky;
+
+      top:0;
+
+      z-index:1000;
+
+      background:
+      rgba(0,0,0,0.28);
+
+      backdrop-filter:blur(16px);
+
+      border-bottom:
+      1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .logo{
+
+      font-size:2rem;
+
+      font-weight:800;
+
+      color:#80ed99;
+
+    }
+
+    .nav-links{
+
+      display:flex;
+
+      gap:28px;
+
+      flex-wrap:wrap;
+
+    }
+
+    .nav-links a{
+
+      text-decoration:none;
+
+      color:white;
+
+      transition:0.35s;
+
+      font-weight:500;
+
+      position:relative;
+
+    }
+
+    .nav-links a:hover{
+
+      color:#80ed99;
+
+    }
+
+    .nav-links a::after{
+
+      content:"";
+
+      position:absolute;
+
+      left:0;
+      bottom:-6px;
+
+      width:0%;
+
+      height:2px;
+
+      background:#80ed99;
+
+      transition:0.35s;
+
+    }
+
+    .nav-links a:hover::after{
+
+      width:100%;
+
+    }
+
+    /* ====================================== */
+    /* HERO */
+    /* ====================================== */
+
+    .hero{
+
+      min-height:85vh;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      text-align:center;
+
+      padding:80px 8%;
+
+    }
+
+    .hero-content{
+
+      max-width:1100px;
+
+      animation:fadeUp 1.2s ease;
+
+    }
+
+    .hero-badge{
+
+      display:inline-block;
+
+      padding:14px 28px;
+
+      border-radius:50px;
+
+      background:
+      rgba(255,255,255,0.08);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(14px);
+
+      margin-bottom:30px;
+
+      color:#80ed99;
+
+      font-weight:600;
+
+    }
+
+    .hero h1{
+
+      font-size:5rem;
+
+      line-height:1.1;
+
+      font-weight:800;
+
+      margin-bottom:28px;
+
+    }
+
+    .gradient{
+
+  background:linear-gradient(
+    90deg,
+    #4CAF50,
+    #00BCD4
+  );
+
+  background-clip:text;
+  -webkit-background-clip:text;
+
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+
+    .hero p{
+
+      max-width:900px;
+
+      margin:auto;
+
+      font-size:1.15rem;
+
+      line-height:1.9;
+
+      color:#d8f3dc;
+
+      margin-bottom:40px;
+
+    }
+
+    .hero-buttons{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:24px;
+
+      flex-wrap:wrap;
+
+      margin-top:40px;
+
+    }
+
+    .hero-buttons a{
+
+      text-decoration:none;
+
+      padding:18px 34px;
+
+      border-radius:18px;
+
+      font-weight:700;
+
+      transition:0.35s;
+
+      font-size:1rem;
+
+    }
+
+    .primary-btn{
+
+      background:#4CAF50;
+
+      color:white;
+
+      box-shadow:
+      0 0 25px rgba(76,175,80,0.35);
+
+    }
+
+    .primary-btn:hover{
+
+      transform:translateY(-5px);
+
+      background:#2e7d32;
+
+    }
+
+    .secondary-btn{
+
+      background:
+      rgba(255,255,255,0.08);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      color:white;
+
+      backdrop-filter:blur(14px);
+
+    }
+
+    .secondary-btn:hover{
+
+      transform:translateY(-5px);
+
+      background:
+      rgba(255,255,255,0.16);
+
+    }
+
+    /* ====================================== */
+    /* MAIN CONTAINER */
+    /* ====================================== */
+
+    .main-container{
+
+      padding:0 8% 80px;
+
+    }
+
+    /* ====================================== */
+    /* SECTION TITLE */
+    /* ====================================== */
+
+    .section-title{
+
+      margin-bottom:40px;
+
+    }
+
+    .section-title h2{
+
+      font-size:2.4rem;
+
+      margin-bottom:12px;
+
+    }
+
+    .section-title p{
+
+      color:#d8f3dc;
+
+      line-height:1.8;
+
+    }
+
+    /* ====================================== */
+    /* GRID */
+    /* ====================================== */
+
+    .dashboard-grid{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(300px,1fr));
+
+      gap:30px;
+
+    }
+
+    /* ====================================== */
+    /* GLASS CARD */
+    /* ====================================== */
+
+    .glass-card{
+
+      background:
+      rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(16px);
+
+      border-radius:28px;
+
+      padding:32px;
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      transition:0.4s;
+
+      animation:fadeUp 1s ease;
+
+    }
+
+    .glass-card:hover{
+
+      transform:translateY(-8px);
+
+      box-shadow:
+      0 0 35px rgba(76,175,80,0.18);
+
+    }
+
+    .glass-card h3{
+
+      color:#80ed99;
+
+      margin-bottom:20px;
+
+      font-size:1.4rem;
+
+    }
+
+    .glass-card p{
+
+      line-height:1.8;
+
+      color:#d8f3dc;
+
+    }
+
+    /* ====================================== */
+    /* INPUTS */
+    /* ====================================== */
+
+    input,
+    select{
+
+      width:100%;
+
+      padding:15px;
+
+      margin-top:12px;
+      margin-bottom:18px;
+
+      border:none;
+
+      border-radius:14px;
+
+      outline:none;
+
+      background:
+      rgba(255,255,255,0.12);
+
+      color:white;
+
+    }
+
+    input::placeholder{
+
+      color:#d8f3dc;
+
+    }
+
+    option{
+
+      color:black;
+
+    }
+
+    /* ====================================== */
+    /* BUTTONS */
+    /* ====================================== */
+
+    button{
+
+      border:none;
+
+      padding:15px 24px;
+
+      border-radius:14px;
+
+      cursor:pointer;
+
+      font-weight:700;
+
+      transition:0.35s;
+
+    }
+
+    button:hover{
+
+      transform:translateY(-4px);
+
+    }
+
+    /* ====================================== */
+    /* STATS */
+    /* ====================================== */
+
+    .stat-card{
+
+      text-align:center;
+
+    }
+
+    .stat-card h1{
+
+      font-size:3rem;
+
+      color:#80ed99;
+
+      margin-bottom:14px;
+
+    }
+
+    /* ====================================== */
+    /* ALERT */
+    /* ====================================== */
+
+    .alert-box{
+
+      border-left:5px solid orange;
+
+      background:
+      linear-gradient(
+        90deg,
+        rgba(255,152,0,0.18),
+        rgba(255,87,34,0.12)
+      );
+
+    }
+
+    /* ====================================== */
+    /* ANIMATION */
+    /* ====================================== */
+
+    @keyframes fadeUp{
+
+      from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+      }
+
+      to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+      }
+
+    }
+
+    /* ====================================== */
+    /* MOBILE */
+    /* ====================================== */
+
+    @media(max-width:992px){
+
+      .hero h1{
+
+        font-size:3.8rem;
+
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+
+        flex-direction:column;
+
+        gap:20px;
+
+      }
+
+      .hero h1{
+
+        font-size:2.8rem;
+
+      }
+
+      .hero p{
+
+        font-size:1rem;
+
+      }
+
+      .section-title h2{
+
+        font-size:2rem;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ====================================== -->
+  <!-- PARTICLES -->
+  <!-- ====================================== -->
+
+  <div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- NAVBAR -->
+  <!-- ====================================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      🌾 AgriVision
+
+    </div>
+
+    <div class="nav-links">
+
+      <a href="index.html">
+        Home
+      </a>
+
+      <a href="buyer.html">
+        Buyer
+      </a>
+
+      <a href="logistics.html">
+        Logistics
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- ====================================== -->
+  <!-- HERO -->
+  <!-- ====================================== -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+
+        AI Powered Farmer Intelligence System
+
+      </div>
+
+      <h1>
+
+        👨‍🌾 Smart Farmer
+        <span class="gradient">
+          Decision Intelligence
+        </span>
+
+      </h1>
+
+      <p>
+
+        Advanced AI-powered agricultural ecosystem
+        helping Karnataka farmers optimize crop quality,
+        logistics, profits, emergency sales,
+        and intelligent market decisions.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <a
+          href="#authSection"
+          class="primary-btn"
+        >
+          Start Farming Intelligence
+        </a>
+
+        <a
+          href="#statsSection"
+          class="secondary-btn"
+        >
+          Explore Features
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ====================================== -->
+  <!-- MAIN -->
+  <!-- ====================================== -->
+
+  <div class="main-container">
+
+    <!-- ====================================== -->
+    <!-- AUTH -->
+    <!-- ====================================== -->
+
+    <section id="authSection">
+
+      <div class="section-title">
+
+        <h2>
+          🌱 Farmer Authentication System
+        </h2>
+
+        <p>
+
+          Secure AI-powered farmer onboarding and
+          intelligent agricultural identity system.
+
+        </p>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- REGISTER -->
+
+        <div class="glass-card">
+
+          <h3>
+            📝 Farmer Registration
+          </h3>
+
+          <input
+            type="text"
+            id="farmerName"
+            placeholder="Farmer Name"
+          >
+
+          <input
+            type="tel"
+            id="farmerMobile"
+            placeholder="Mobile Number"
+          >
+
+          <input
+            type="password"
+            id="farmerPassword"
+            placeholder="Password"
+          >
+
+          <select id="farmerDistrict">
+
+            <option value="">
+              Select District
+            </option>
+
+          </select>
+
+          <select id="farmerTaluk">
+
+            <option value="">
+              Select Taluk
+            </option>
+
+          </select>
+
+          <select id="farmingType">
+
+            <option value="">
+              Farming Type
+            </option>
+
+            <option>
+              Organic
+            </option>
+
+            <option>
+              Conventional
+            </option>
+
+            <option>
+              Mixed
+            </option>
+
+          </select>
+
+          <button
+            class="primary-btn"
+            onclick="registerFarmer()"
+          >
+            Register Farmer
+          </button>
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <div class="glass-card">
+
+          <h3>
+            🔐 Farmer Login
+          </h3>
+
+          <input
+            type="tel"
+            id="loginMobile"
+            placeholder="Mobile Number"
+          >
+
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+          >
+
+          <button
+            class="primary-btn"
+            onclick="loginFarmer()"
+          >
+            Login
+          </button>
+
+          <br><br>
+
+          <button
+            class="secondary-btn"
+            onclick="detectLocation()"
+          >
+            📍 Detect Current Location
+          </button>
+
+          <div
+            id="locationStatus"
+            style="
+              margin-top:20px;
+              color:#80ed99;
+              line-height:1.8;
+            "
+          ></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- STATS -->
+    <!-- ====================================== -->
+
+    <section
+      id="statsSection"
+      style="margin-top:80px;"
+    >
+
+      <div class="section-title">
+
+        <h2>
+          📊 Agricultural Intelligence Network
+        </h2>
+
+        <p>
+
+          Real-time AI powered agricultural ecosystem.
+
+        </p>
+
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="glass-card stat-card">
+
+          <h1>500+</h1>
+
+          <p>
+            Karnataka Crops Supported
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>31</h1>
+
+          <p>
+            District Intelligence System
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>AI</h1>
+
+          <p>
+            Smart Crop Analysis
+          </p>
+
+        </div>
+
+        <div class="glass-card stat-card">
+
+          <h1>24/7</h1>
+
+          <p>
+            Live Market Intelligence
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- ALERT -->
+    <!-- ====================================== -->
+
+    <section style="margin-top:80px;">
+
+      <div class="glass-card alert-box">
+
+        <h3>
+          🔔 Smart Agricultural Alert
+        </h3>
+
+        <p>
+
+          Tomato demand increased in Bangalore market.
+          Shared logistics available from Kolar route.
+          AI predicts improved profits this week.
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DATA FILE -->
+  <!-- ====================================== -->
+
+  <script src="data.js"></script>
+
+  <!-- ====================================== -->
+  <!-- JAVASCRIPT -->
+  <!-- ====================================== -->
+
+  <script>
+
+    // =========================================
+    // DISTRICT LOAD
+    // =========================================
+
+    const districtSelect =
+    document.getElementById(
+      "farmerDistrict"
+    );
+
+    districts.forEach(district => {
+
+      districtSelect.innerHTML +=
+      `
+      <option value="${district}">
+        ${district}
+      </option>
+      `;
+
+    });
+
+    // =========================================
+    // TALUK LOAD
+    // =========================================
+
+    districtSelect.addEventListener(
+      "change",
+      () => {
+
+        const selectedDistrict =
+        districtSelect.value;
+
+        const talukSelect =
+        document.getElementById(
+          "farmerTaluk"
+        );
+
+        talukSelect.innerHTML =
+        `
+        <option value="">
+          Select Taluk
+        </option>
+        `;
+
+        if(taluks[selectedDistrict]){
+
+          taluks[selectedDistrict]
+          .forEach(taluk => {
+
+            talukSelect.innerHTML +=
+            `
+            <option value="${taluk}">
+              ${taluk}
+            </option>
+            `;
+
+          });
+
+        }
+
+      }
+    );
+
+    // =========================================
+    // REGISTER FARMER
+    // =========================================
+
+    function registerFarmer(){
+
+      alert(
+        "Farmer Registered Successfully"
+      );
+
+    }
+
+    // =========================================
+    // LOGIN FARMER
+    // =========================================
+
+    function loginFarmer(){
+
+      alert(
+        "Farmer Login Successful"
+      );
+
+    }
+
+    // =========================================
+    // GPS LOCATION
+    // =========================================
+
+    function detectLocation(){
+
+      const status =
+      document.getElementById(
+        "locationStatus"
+      );
+
+      if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(
+
+          position => {
+
+            status.innerHTML =
+            `
+            ✅ Location Detected <br>
+
+            Latitude:
+            ${position.coords.latitude.toFixed(4)}
+
+            <br>
+
+            Longitude:
+            ${position.coords.longitude.toFixed(4)}
+            `;
+
+          },
+
+          () => {
+
+            status.innerHTML =
+            `
+            ❌ Location Permission Denied
+            `;
+
+          }
+
+        );
+
+      }
+
+      else{
+
+        status.innerHTML =
+        `
+        ❌ Geolocation Not Supported
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
+
+
+<!-- ====================================== -->
+<!-- ADD BELOW ALERT SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="cropSystem"
+  style="margin-top:80px;"
+>
+
+  <!-- SECTION TITLE -->
+
+  <div class="section-title">
+
+    <h2>
+      🌾 Smart Crop Intelligence Engine
+    </h2>
+
+    <p>
+
+      AI-powered crop listing, freshness tracking,
+      emergency sales, multilingual crop search,
+      and intelligent agricultural management.
+
+    </p>
+
+  </div>
+
+  <!-- MAIN GRID -->
+
+  <div class="dashboard-grid">
+
+    <!-- ====================================== -->
+    <!-- CROP FORM -->
+    <!-- ====================================== -->
+
+    <div class="glass-card">
+
+      <h3>
+        📦 Crop Listing System
+      </h3>
+
+      <!-- SEARCH -->
+
+      <input
+        type="text"
+        id="cropSearch"
+        placeholder="Search crops in English or Kannada..."
+        onkeyup="searchCropSuggestions()"
+      >
+
+      <!-- SUGGESTIONS -->
+
+      <div
+        id="cropSuggestions"
+        style="
+          margin-bottom:20px;
+        "
+      ></div>
+
+      <!-- CATEGORY -->
+
+      <select id="cropCategory">
+
+        <option value="">
+          Select Crop Category
+        </option>
+
+        <option>
+          Vegetables
+        </option>
+
+        <option>
+          Fruits
+        </option>
+
+        <option>
+          Grains
+        </option>
+
+        <option>
+          Pulses
+        </option>
+
+        <option>
+          Flowers
+        </option>
+
+        <option>
+          Spices
+        </option>
+
+        <option>
+          Plantation Crops
+        </option>
+
+        <option>
+          Leafy Vegetables
+        </option>
+
+      </select>
+
+      <!-- CROP -->
+
+      <select id="cropSelect">
+
+        <option value="">
+          Select Crop
+        </option>
+
+      </select>
+
+      <!-- QUANTITY -->
+
+      <input
+        type="number"
+        id="cropQuantity"
+        placeholder="Quantity"
+      >
+
+      <!-- UNIT -->
+
+      <select id="cropUnit">
+
+        <option value="">
+          Select Unit
+        </option>
+
+        <option>
+          Kg
+        </option>
+
+        <option>
+          Quintal
+        </option>
+
+        <option>
+          Ton
+        </option>
+
+      </select>
+
+      <!-- PRICE -->
+
+      <input
+        type="number"
+        id="cropPrice"
+        placeholder="Expected Price Per Unit"
+      >
+
+      <!-- HARVEST -->
+
+      <input
+        type="date"
+        id="harvestDate"
+      >
+
+      <!-- FRESHNESS -->
+
+      <input
+        type="number"
+        id="freshnessDays"
+        placeholder="Freshness Remaining Days"
+      >
+
+      <!-- CONDITION -->
+
+      <select id="cropCondition">
+
+        <option value="">
+          Crop Condition
+        </option>
+
+        <option>
+          Excellent
+        </option>
+
+        <option>
+          Good
+        </option>
+
+        <option>
+          Average
+        </option>
+
+        <option>
+          Poor
+        </option>
+
+      </select>
+
+      <!-- EMERGENCY -->
+
+      <select id="emergencySale">
+
+        <option value="">
+          Emergency Sale
+        </option>
+
+        <option>
+          Yes
+        </option>
+
+        <option>
+          No
+        </option>
+
+      </select>
+
+      <!-- VOICE -->
+
+      <button
+        class="secondary-btn"
+        style="margin-bottom:18px;"
+        onclick="startVoiceInput()"
+      >
+        🎤 Voice Input
+      </button>
+
+      <!-- ADD -->
+
+      <button
+        class="primary-btn"
+        onclick="addCrop()"
+      >
+        ➕ Add Crop Listing
+      </button>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- AI PREVIEW -->
+    <!-- ====================================== -->
+
+    <div class="glass-card">
+
+      <h3>
+        🤖 AI Crop Intelligence Preview
+      </h3>
+
+      <p>
+
+        🌈 Color Quality Analysis Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📏 Size & Freshness Intelligence Active
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⚠ Spoilage Prediction System Ready
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📈 Smart Market Recommendation Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🚛 Logistics Optimization Integrated
+
+      </p>
+
+      <br>
+
+      <p>
+
+        💰 AI Profit Intelligence Active
+
+      </p>
+
+      <br>
+
+      <div
+        style="
+          width:100%;
+          height:18px;
+          background:rgba(255,255,255,0.12);
+          border-radius:20px;
+          overflow:hidden;
+          margin-top:25px;
+        "
+      >
+
+        <div
+          style="
+            width:92%;
+            height:100%;
+            background:
+            linear-gradient(
+              90deg,
+              #4CAF50,
+              #00BCD4
+            );
+            border-radius:20px;
+            animation:pulseBar 2s infinite;
+          "
+        ></div>
+
+      </div>
+
+      <p
+        style="
+          margin-top:18px;
+          color:#80ed99;
+        "
+      >
+
+        AI Agricultural Intelligence Active
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- CROP DASHBOARD -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🌱 Active Crop Listings
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="cropContainer"
+    ></div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE TAG -->
+<!-- ====================================== -->
+
+<style>
+
+  @keyframes pulseBar{
+
+    0%{
+      opacity:0.7;
+    }
+
+    50%{
+      opacity:1;
+    }
+
+    100%{
+      opacity:0.7;
+    }
+
+  }
+
+  .crop-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .crop-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border-radius:50%;
+
+    top:-50px;
+    right:-50px;
+
+  }
+
+  .badge{
+
+    display:inline-block;
+
+    padding:8px 16px;
+
+    border-radius:50px;
+
+    font-size:0.8rem;
+
+    font-weight:600;
+
+    margin-top:14px;
+
+  }
+
+  .good{
+
+    background:
+    rgba(76,175,80,0.18);
+
+    color:#80ed99;
+
+  }
+
+  .warning{
+
+    background:
+    rgba(255,152,0,0.18);
+
+    color:#FFD54F;
+
+  }
+
+  .danger{
+
+    background:
+    rgba(244,67,54,0.18);
+
+    color:#ff8a80;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // CROPS DATABASE
+  // =========================================
+
+  const cropsDatabase = [
+
+    {
+      english:"Tomato",
+      kannada:"ಟೊಮೇಟೊ",
+      category:"Vegetables"
+    },
+
+    {
+      english:"Onion",
+      kannada:"ಈರುಳ್ಳಿ",
+      category:"Vegetables"
+    },
+
+    {
+      english:"Potato",
+      kannada:"ಆಲೂಗಡ್ಡೆ",
+      category:"Vegetables"
+    },
+
+    {
+      english:"Rice",
+      kannada:"ಅಕ್ಕಿ",
+      category:"Grains"
+    },
+
+    {
+      english:"Ragi",
+      kannada:"ರಾಗಿ",
+      category:"Grains"
+    },
+
+    {
+      english:"Mango",
+      kannada:"ಮಾವು",
+      category:"Fruits"
+    },
+
+    {
+      english:"Banana",
+      kannada:"ಬಾಳೆಹಣ್ಣು",
+      category:"Fruits"
+    },
+
+    {
+      english:"Turmeric",
+      kannada:"ಅರಿಶಿನ",
+      category:"Spices"
+    },
+
+    {
+      english:"Coffee",
+      kannada:"ಕಾಫಿ",
+      category:"Plantation Crops"
+    },
+
+    {
+      english:"Chilli",
+      kannada:"ಮೆಣಸಿನಕಾಯಿ",
+      category:"Spices"
+    }
+
+  ];
+
+  // =========================================
+  // LOAD CROPS
+  // =========================================
+
+  const cropSelect =
+  document.getElementById(
+    "cropSelect"
+  );
+
+  cropsDatabase.forEach(crop => {
+
+    cropSelect.innerHTML +=
+    `
+    <option value="${crop.english}">
+      ${crop.english}
+      (${crop.kannada})
+    </option>
+    `;
+
+  });
+
+  // =========================================
+  // SEARCH SUGGESTIONS
+  // =========================================
+
+  function searchCropSuggestions(){
+
+    const input =
+    document.getElementById(
+      "cropSearch"
+    ).value.toLowerCase();
+
+    const suggestionBox =
+    document.getElementById(
+      "cropSuggestions"
+    );
+
+    suggestionBox.innerHTML = "";
+
+    if(input.length < 1){
+
+      return;
+
+    }
+
+    const filtered =
+    cropsDatabase.filter(crop =>
+
+      crop.english.toLowerCase()
+      .includes(input)
+
+      ||
+
+      crop.kannada.includes(input)
+
+    );
+
+    filtered.forEach(crop => {
+
+      suggestionBox.innerHTML +=
+      `
+      <div
+        onclick="selectCrop('${crop.english}')"
+        style="
+          padding:10px;
+          margin-top:8px;
+          border-radius:10px;
+          cursor:pointer;
+          background:rgba(255,255,255,0.08);
+        "
+      >
+
+        🌾 ${crop.english}
+        (${crop.kannada})
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  // =========================================
+  // SELECT CROP
+  // =========================================
+
+  function selectCrop(cropName){
+
+    cropSelect.value = cropName;
+
+    document.getElementById(
+      "cropSuggestions"
+    ).innerHTML = "";
+
+  }
+
+  // =========================================
+  // ADD CROP
+  // =========================================
+
+  function addCrop(){
+
+    const crop = {
+
+      crop:
+      cropSelect.value,
+
+      category:
+      document.getElementById(
+        "cropCategory"
+      ).value,
+
+      quantity:
+      document.getElementById(
+        "cropQuantity"
+      ).value,
+
+      unit:
+      document.getElementById(
+        "cropUnit"
+      ).value,
+
+      price:
+      document.getElementById(
+        "cropPrice"
+      ).value,
+
+      harvestDate:
+      document.getElementById(
+        "harvestDate"
+      ).value,
+
+      freshness:
+      document.getElementById(
+        "freshnessDays"
+      ).value,
+
+      condition:
+      document.getElementById(
+        "cropCondition"
+      ).value,
+
+      emergency:
+      document.getElementById(
+        "emergencySale"
+      ).value
+
+    };
+
+    if(
+
+      !crop.crop ||
+      !crop.category ||
+      !crop.quantity ||
+      !crop.unit ||
+      !crop.price
+
+    ){
+
+      alert(
+        "Please fill required fields"
+      );
+
+      return;
+
+    }
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    crops.push(crop);
+
+    localStorage.setItem(
+      "crops",
+      JSON.stringify(crops)
+    );
+
+    renderCrops();
+
+    alert(
+      "Crop Added Successfully"
+    );
+
+  }
+
+  // =========================================
+  // RENDER CROPS
+  // =========================================
+
+  function renderCrops(){
+
+    const container =
+    document.getElementById(
+      "cropContainer"
+    );
+
+    container.innerHTML = "";
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    crops.reverse().forEach(crop => {
+
+      let badgeClass = "good";
+
+      if(crop.freshness <= 2){
+
+        badgeClass = "danger";
+
+      }
+
+      else if(crop.freshness <= 5){
+
+        badgeClass = "warning";
+
+      }
+
+      container.innerHTML +=
+      `
+      <div class="glass-card crop-card">
+
+        <h3>
+          🌾 ${crop.crop}
+        </h3>
+
+        <p>
+          📂 Category:
+          ${crop.category}
+        </p>
+
+        <p>
+          📦 Quantity:
+          ${crop.quantity}
+          ${crop.unit}
+        </p>
+
+        <p>
+          💰 Expected Price:
+          ₹${crop.price}
+        </p>
+
+        <p>
+          📅 Harvest:
+          ${crop.harvestDate}
+        </p>
+
+        <p>
+          ⭐ Condition:
+          ${crop.condition}
+        </p>
+
+        <div class="badge ${badgeClass}">
+
+          🧊 Freshness:
+          ${crop.freshness} Days
+
+        </div>
+
+        <br>
+
+        ${
+          crop.emergency === "Yes"
+          ?
+
+          `
+          <div class="badge danger">
+
+            🚨 Emergency Sale
+
+          </div>
+          `
+
+          :
+
+          `
+          <div class="badge good">
+
+            ✅ Stable Listing
+
+          </div>
+          `
+        }
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderCrops();
+
+  // =========================================
+  // VOICE INPUT
+  // =========================================
+
+  function startVoiceInput(){
+
+    if(
+      !('webkitSpeechRecognition'
+      in window)
+    ){
+
+      alert(
+        "Voice Recognition Not Supported"
+      );
+
+      return;
+
+    }
+
+    const recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-IN";
+
+    recognition.start();
+
+    recognition.onresult =
+    function(event){
+
+      const transcript =
+      event.results[0][0].transcript;
+
+      document.getElementById(
+        "cropSearch"
+      ).value = transcript;
+
+      searchCropSuggestions();
+
+    };
+
+  }
+
+</script>
+
+
+<!-- ====================================== -->
+<!-- ADD BELOW cropSystem SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="aiMarketSystem"
+  style="margin-top:90px;"
+>
+
+  <!-- ====================================== -->
+  <!-- TITLE -->
+  <!-- ====================================== -->
+
+  <div class="section-title">
+
+    <h2>
+      🤖 AI Market & Logistics Intelligence
+    </h2>
+
+    <p>
+
+      Advanced agricultural intelligence combining
+      AI quality prediction, Karnataka market analytics,
+      logistics optimization, route intelligence,
+      and smart profit forecasting.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AI INTELLIGENCE GRID -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <!-- AI ANALYSIS -->
+
+    <div class="glass-card ai-glow-card">
+
+      <h3>
+        🤖 AI Crop Analysis Engine
+      </h3>
+
+      <p>
+
+        🌈 Color Quality Detection:
+        Active
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📏 Size Intelligence:
+        Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        ⚠ Spoilage Prediction:
+        Real-Time
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📈 Demand Forecasting:
+        AI Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        🧠 TensorFlow.js Architecture:
+        Ready
+
+      </p>
+
+      <!-- PROGRESS -->
+
+      <div class="progress-container">
+
+        <div
+          class="progress-bar"
+          style="width:94%;"
+        ></div>
+
+      </div>
+
+      <div class="progress-text">
+
+        AI Agricultural Intelligence Active
+
+      </div>
+
+    </div>
+
+    <!-- PROFIT ENGINE -->
+
+    <div class="glass-card ai-glow-card">
+
+      <h3>
+        💰 AI Profit Prediction
+      </h3>
+
+      <div class="profit-stat">
+
+        <h1 id="predictedRevenue">
+          ₹0
+        </h1>
+
+        <p>
+          Estimated Revenue
+        </p>
+
+      </div>
+
+      <br>
+
+      <p>
+
+        🚛 Logistics Cost Optimization:
+        Enabled
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📦 Shared Transport Savings:
+        28%
+
+      </p>
+
+      <br>
+
+      <p>
+
+        📈 High Demand District:
+        Bangalore Urban
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- MARKET INTELLIGENCE -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      📈 Karnataka Market Intelligence
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="marketContainer"
+    ></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- LOGISTICS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🚛 Smart Logistics Intelligence
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="logisticsContainer"
+    ></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- ALERTS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card smart-alert-box"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:25px;">
+
+      🔔 Smart Agricultural Alerts
+
+    </h3>
+
+    <div id="alertContainer"></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SUSTAINABILITY -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🌱 Sustainability Intelligence
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🌍 Carbon Reduction
+        </h3>
+
+        <p>
+
+          Shared logistics reduces
+          transportation emissions significantly.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          ♻ Food Waste Prevention
+        </h3>
+
+        <p>
+
+          AI freshness intelligence minimizes
+          crop spoilage and waste.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          ⛽ Fuel Optimization
+        </h3>
+
+        <p>
+
+          Route optimization lowers
+          fuel consumption across Karnataka.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .ai-glow-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .ai-glow-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:
+    rgba(76,175,80,0.08);
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-120px;
+
+  }
+
+  .progress-container{
+
+    width:100%;
+
+    height:18px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:28px;
+
+  }
+
+  .progress-bar{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #4CAF50,
+      #00BCD4
+    );
+
+    animation:pulseBar 2s infinite;
+
+  }
+
+  .progress-text{
+
+    margin-top:18px;
+
+    color:#80ed99;
+
+  }
+
+  .profit-stat{
+
+    text-align:center;
+
+    margin-top:20px;
+
+  }
+
+  .profit-stat h1{
+
+    font-size:3rem;
+
+    color:#80ed99;
+
+  }
+
+  .market-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .market-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-radius:50%;
+
+    right:-40px;
+    bottom:-40px;
+
+  }
+
+  .heat-high{
+
+    color:#ff8a80;
+
+    font-weight:700;
+
+  }
+
+  .heat-medium{
+
+    color:#FFD54F;
+
+    font-weight:700;
+
+  }
+
+  .smart-alert-box{
+
+    border-left:5px solid #00BCD4;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(0,188,212,0.18),
+      rgba(76,175,80,0.12)
+    );
+
+  }
+
+  .mini-card{
+
+    padding:24px;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // MARKET DATABASE
+  // =========================================
+
+  const marketPrices = {
+
+    Tomato:{
+      Bangalore:42,
+      Mysore:38,
+      Kolar:36,
+      Hubli:34
+    },
+
+    Onion:{
+      Bangalore:35,
+      Mysore:31,
+      Hubli:30,
+      Mandya:29
+    },
+
+    Potato:{
+      Bangalore:32,
+      Mysore:28,
+      Kolar:27
+    },
+
+    Rice:{
+      Bangalore:55,
+      Mysore:52,
+      Mandya:50
+    }
+
+  };
+
+  // =========================================
+  // LOGISTICS DATABASE
+  // =========================================
+
+  const logisticsRoutes = [
+
+    {
+      from:"Kolar",
+      to:"Bangalore",
+      distance:68,
+      savings:"28%",
+      vehicle:"Mini Truck",
+      demand:"High"
+    },
+
+    {
+      from:"Mandya",
+      to:"Mysore",
+      distance:45,
+      savings:"22%",
+      vehicle:"Shared Tempo",
+      demand:"Medium"
+    },
+
+    {
+      from:"Tumkur",
+      to:"Bangalore",
+      distance:72,
+      savings:"31%",
+      vehicle:"Cargo Vehicle",
+      demand:"High"
+    }
+
+  ];
+
+  // =========================================
+  // RENDER MARKET
+  // =========================================
+
+  function renderMarket(){
+
+    const container =
+    document.getElementById(
+      "marketContainer"
+    );
+
+    container.innerHTML = "";
+
+    Object.keys(marketPrices)
+    .forEach(crop => {
+
+      const prices =
+      marketPrices[crop];
+
+      let highestDistrict = "";
+      let highestPrice = 0;
+
+      Object.entries(prices)
+      .forEach(([district,price]) => {
+
+        if(price > highestPrice){
+
+          highestPrice = price;
+
+          highestDistrict = district;
+
+        }
+
+      });
+
+      container.innerHTML +=
+      `
+      <div class="glass-card market-card">
+
+        <h3>
+          🌾 ${crop}
+        </h3>
+
+        <p>
+
+          📈 Highest Market:
+          ${highestDistrict}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          💰 Best Price:
+          ₹${highestPrice}/kg
+
+        </p>
+
+        <br>
+
+        <p class="heat-high">
+
+          🔥 High Demand
+
+        </p>
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderMarket();
+
+  // =========================================
+  // RENDER LOGISTICS
+  // =========================================
+
+  function renderLogistics(){
+
+    const container =
+    document.getElementById(
+      "logisticsContainer"
+    );
+
+    container.innerHTML = "";
+
+    logisticsRoutes.forEach(route => {
+
+      container.innerHTML +=
+      `
+      <div class="glass-card market-card">
+
+        <h3>
+
+          🚛 ${route.from}
+          →
+          ${route.to}
+
+        </h3>
+
+        <p>
+
+          📍 Distance:
+          ${route.distance} km
+
+        </p>
+
+        <br>
+
+        <p>
+
+          🚚 Vehicle:
+          ${route.vehicle}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          💰 Savings:
+          ${route.savings}
+
+        </p>
+
+        <br>
+
+        <p class="
+          ${route.demand === "High"
+          ? "heat-high"
+          : "heat-medium"}
+        ">
+
+          📈 ${route.demand} Demand
+
+        </p>
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderLogistics();
+
+  // =========================================
+  // PREDICT REVENUE
+  // =========================================
+
+  function calculateRevenue(){
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    let total = 0;
+
+    crops.forEach(crop => {
+
+      total +=
+      Number(crop.quantity) *
+      Number(crop.price);
+
+    });
+
+    document.getElementById(
+      "predictedRevenue"
+    ).innerHTML =
+    `₹${total}`;
+
+  }
+
+  calculateRevenue();
+
+  // =========================================
+  // SMART ALERTS
+  // =========================================
+
+  function renderAlerts(){
+
+    const container =
+    document.getElementById(
+      "alertContainer"
+    );
+
+    container.innerHTML = "";
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    crops.forEach(crop => {
+
+      if(Number(crop.freshness) <= 2){
+
+        container.innerHTML +=
+        `
+        <p style="margin-bottom:18px;">
+
+          🚨 ${crop.crop}
+          freshness critically low.
+          Emergency sale recommended.
+
+        </p>
+        `;
+
+      }
+
+      else{
+
+        container.innerHTML +=
+        `
+        <p style="margin-bottom:18px;">
+
+          ✅ ${crop.crop}
+          freshness stable.
+
+        </p>
+        `;
+
+      }
+
+    });
+
+    container.innerHTML +=
+    `
+    <p style="margin-bottom:18px;">
+
+      📈 Bangalore vegetable demand increasing.
+
+    </p>
+
+    <p style="margin-bottom:18px;">
+
+      🚛 Shared logistics available from Kolar route.
+
+    </p>
+
+    <p style="margin-bottom:18px;">
+
+      🌧 Weather alert:
+      Rain probability in Mysore district.
+
+    </p>
+    `;
+
+  }
+
+  renderAlerts();
+
+</script>
+
+
+
+<!-- ====================================== -->
+<!-- ADD BELOW aiMarketSystem SECTION -->
+<!-- ====================================== -->
+
+<section
+  id="advancedAnalytics"
+  style="margin-top:90px;"
+>
+
+  <!-- ====================================== -->
+  <!-- TITLE -->
+  <!-- ====================================== -->
+
+  <div class="section-title">
+
+    <h2>
+      📊 Advanced Agricultural Intelligence
+    </h2>
+
+    <p>
+
+      AI-driven farm analytics, trust systems,
+      digital agricultural records,
+      sustainability intelligence,
+      and future-ready smart farming technologies.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- ANALYTICS OVERVIEW -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <!-- TOTAL LISTINGS -->
+
+    <div class="glass-card analytics-card">
+
+      <div class="analytics-icon">
+
+        🌾
+
+      </div>
+
+      <h1 id="totalListings">
+        0
+      </h1>
+
+      <p>
+        Active Crop Listings
+      </p>
+
+    </div>
+
+    <!-- TOTAL REVENUE -->
+
+    <div class="glass-card analytics-card">
+
+      <div class="analytics-icon">
+
+        💰
+
+      </div>
+
+      <h1 id="totalRevenue">
+        ₹0
+      </h1>
+
+      <p>
+        Predicted Revenue
+      </p>
+
+    </div>
+
+    <!-- TRUST SCORE -->
+
+    <div class="glass-card analytics-card">
+
+      <div class="analytics-icon">
+
+        ⭐
+
+      </div>
+
+      <h1>
+        94%
+      </h1>
+
+      <p>
+        Farmer Trust Score
+      </p>
+
+    </div>
+
+    <!-- SUSTAINABILITY -->
+
+    <div class="glass-card analytics-card">
+
+      <div class="analytics-icon">
+
+        🌍
+
+      </div>
+
+      <h1>
+        31%
+      </h1>
+
+      <p>
+        Logistics Carbon Savings
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DIGITAL RECORDS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      📚 Digital Farm Records
+
+    </h3>
+
+    <div
+      class="dashboard-grid"
+      id="recordsContainer"
+    ></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- TRUST SYSTEM -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      ⭐ Trust & Reputation Intelligence
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card trust-card">
+
+        <h3>
+          👨‍🌾 Verified Farmer
+        </h3>
+
+        <p>
+
+          Agricultural identity verification enabled.
+
+        </p>
+
+        <div class="trust-progress">
+
+          <div
+            class="trust-fill"
+            style="width:94%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <div class="glass-card trust-card">
+
+        <h3>
+          🚛 Logistics Reliability
+        </h3>
+
+        <p>
+
+          Shared transport and delivery success tracking.
+
+        </p>
+
+        <div class="trust-progress">
+
+          <div
+            class="trust-fill"
+            style="width:89%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <div class="glass-card trust-card">
+
+        <h3>
+          📈 Market Performance
+        </h3>
+
+        <p>
+
+          AI tracks pricing stability and buyer satisfaction.
+
+        </p>
+
+        <div class="trust-progress">
+
+          <div
+            class="trust-fill"
+            style="width:91%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AI INSIGHT CENTER -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card ai-insight-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🤖 AI Agricultural Insight Center
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          📈 Seasonal Intelligence
+        </h3>
+
+        <p>
+
+          AI predicts increased tomato demand
+          during upcoming market cycles.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🌧 Weather Risk Analysis
+        </h3>
+
+        <p>
+
+          Rainfall prediction indicates possible
+          logistics delays in Mysore routes.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          💰 Profit Opportunity
+        </h3>
+
+        <p>
+
+          Bangalore market currently offers
+          best vegetable profit margins.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- FUTURE AI -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🚀 Future AI Agricultural Technologies
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card future-card">
+
+        <h3>
+          🛰 Satellite Monitoring
+        </h3>
+
+        <p>
+
+          Future crop monitoring through
+          satellite-based agricultural analytics.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card future-card">
+
+        <h3>
+          🚁 Drone Integration
+        </h3>
+
+        <p>
+
+          AI-powered drone crop scanning,
+          health detection,
+          and precision farming systems.
+
+        </p>
+
+      </div>
+
+      <div class="glass-card future-card">
+
+        <h3>
+          🧠 TensorFlow.js Expansion
+        </h3>
+
+        <p>
+
+          Real-time disease detection,
+          image classification,
+          and predictive agricultural AI.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SMART NOTIFICATIONS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card notification-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🔔 Smart Notification Center
+
+    </h3>
+
+    <div id="notificationContainer"></div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .analytics-card{
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .analytics-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:160px;
+    height:160px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-radius:50%;
+
+    top:-60px;
+    right:-60px;
+
+  }
+
+  .analytics-icon{
+
+    font-size:3rem;
+
+    margin-bottom:18px;
+
+  }
+
+  .analytics-card h1{
+
+    font-size:3rem;
+
+    color:#80ed99;
+
+    margin-bottom:12px;
+
+  }
+
+  .trust-card{
+
+    position:relative;
+
+  }
+
+  .trust-progress{
+
+    width:100%;
+
+    height:16px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:25px;
+
+  }
+
+  .trust-fill{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #4CAF50,
+      #00BCD4
+    );
+
+    animation:pulseBar 2s infinite;
+
+  }
+
+  .ai-insight-panel{
+
+    border-left:5px solid #00BCD4;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(0,188,212,0.15),
+      rgba(76,175,80,0.10)
+    );
+
+  }
+
+  .future-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+  }
+
+  .future-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:
+    rgba(0,188,212,0.05);
+
+    border-radius:50%;
+
+    right:-40px;
+    bottom:-40px;
+
+  }
+
+  .notification-panel{
+
+    border-left:5px solid #4CAF50;
+
+  }
+
+  .notification-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:16px;
+
+    line-height:1.8;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // ANALYTICS
+  // =========================================
+
+  function renderAnalytics(){
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    // TOTAL LISTINGS
+
+    document.getElementById(
+      "totalListings"
+    ).innerHTML =
+    crops.length;
+
+    // TOTAL REVENUE
+
+    let revenue = 0;
+
+    crops.forEach(crop => {
+
+      revenue +=
+      Number(crop.quantity) *
+      Number(crop.price);
+
+    });
+
+    document.getElementById(
+      "totalRevenue"
+    ).innerHTML =
+    `₹${revenue}`;
+
+  }
+
+  renderAnalytics();
+
+  // =========================================
+  // DIGITAL RECORDS
+  // =========================================
+
+  function renderRecords(){
+
+    const container =
+    document.getElementById(
+      "recordsContainer"
+    );
+
+    container.innerHTML = "";
+
+    let crops =
+    JSON.parse(
+      localStorage.getItem("crops")
+    ) || [];
+
+    if(crops.length === 0){
+
+      container.innerHTML =
+      `
+      <p>
+
+        No farm records available.
+
+      </p>
+      `;
+
+      return;
+
+    }
+
+    crops.slice(0,6)
+    .forEach(crop => {
+
+      container.innerHTML +=
+      `
+      <div class="glass-card">
+
+        <h3>
+          🌾 ${crop.crop}
+        </h3>
+
+        <p>
+
+          📦 Quantity:
+          ${crop.quantity}
+          ${crop.unit}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          💰 Price:
+          ₹${crop.price}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          📅 Harvest:
+          ${crop.harvestDate}
+
+        </p>
+
+        <br>
+
+        <p>
+
+          ⭐ Condition:
+          ${crop.condition}
+
+        </p>
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderRecords();
+
+  // =========================================
+  // NOTIFICATIONS
+  // =========================================
+
+  function renderNotifications(){
+
+    const container =
+    document.getElementById(
+      "notificationContainer"
+    );
+
+    container.innerHTML = "";
+
+    const notifications = [
+
+      "📈 Bangalore market demand increased for vegetables.",
+
+      "🚛 Shared logistics route available from Kolar.",
+
+      "🌧 Rain prediction detected in Mysore region.",
+
+      "💰 AI predicts higher profits this week.",
+
+      "♻ Sustainability optimization active."
+
+    ];
+
+    notifications.forEach(notification => {
+
+      container.innerHTML +=
+      `
+      <div class="notification-item">
+
+        ${notification}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderNotifications();
+
+</script>

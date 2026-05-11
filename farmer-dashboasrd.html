@@ -1,0 +1,463 @@
+<!-- ====================================== -->
+<!-- FARMER DASHBOARD -->
+<!-- ====================================== -->
+
+<section
+  id="farmerDashboard"
+  style="margin-top:90px;"
+>
+
+  <!-- TITLE -->
+
+  <div class="section-title">
+
+    <h2>
+      📊 AI Farmer Intelligence Dashboard
+    </h2>
+
+    <p>
+
+      Real-time agricultural analytics,
+      crop intelligence,
+      profit prediction,
+      logistics optimization,
+      and sustainability monitoring.
+
+    </p>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- DASHBOARD STATS -->
+  <!-- ====================================== -->
+
+  <div class="dashboard-grid">
+
+    <div class="glass-card dashboard-stat">
+
+      <h1>
+        24
+      </h1>
+
+      <p>
+        Active Crop Listings
+      </p>
+
+    </div>
+
+    <div class="glass-card dashboard-stat">
+
+      <h1>
+        ₹1.8L
+      </h1>
+
+      <p>
+        Predicted Revenue
+      </p>
+
+    </div>
+
+    <div class="glass-card dashboard-stat">
+
+      <h1>
+        92%
+      </h1>
+
+      <p>
+        AI Crop Quality Score
+      </p>
+
+    </div>
+
+    <div class="glass-card dashboard-stat">
+
+      <h1>
+        31%
+      </h1>
+
+      <p>
+        Logistics Cost Savings
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- AI INSIGHTS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card ai-insights-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🤖 AI Agricultural Insights
+
+    </h3>
+
+    <div id="farmerInsightsContainer"></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- MARKET INTELLIGENCE -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card market-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      📈 Market Intelligence
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🍅 Tomato Demand
+        </h3>
+
+        <p>
+
+          Bangalore market demand
+          is increasing rapidly.
+
+        </p>
+
+        <div class="tracking-bar">
+
+          <div
+            class="tracking-fill"
+            style="width:92%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🧅 Onion Pricing
+        </h3>
+
+        <p>
+
+          Mysore district prices
+          expected to rise this week.
+
+        </p>
+
+        <div class="tracking-bar">
+
+          <div
+            class="tracking-fill"
+            style="width:78%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h3>
+          🌾 Crop Freshness
+        </h3>
+
+        <p>
+
+          AI predicts freshness
+          window of 3 more days.
+
+        </p>
+
+        <div class="tracking-bar">
+
+          <div
+            class="tracking-fill"
+            style="width:68%;"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- ALERTS -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card farmer-alert-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🔔 Smart Farmer Alerts
+
+    </h3>
+
+    <div id="farmerAlertContainer"></div>
+
+  </div>
+
+  <!-- ====================================== -->
+  <!-- SUSTAINABILITY -->
+  <!-- ====================================== -->
+
+  <div
+    class="glass-card sustainability-panel"
+    style="margin-top:50px;"
+  >
+
+    <h3 style="margin-bottom:30px;">
+
+      🌍 Sustainability Metrics
+
+    </h3>
+
+    <div class="dashboard-grid">
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          28%
+        </h1>
+
+        <p>
+          Shared Logistics Savings
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          34%
+        </h1>
+
+        <p>
+          Fuel Consumption Reduction
+        </p>
+
+      </div>
+
+      <div class="glass-card mini-card">
+
+        <h1>
+          19%
+        </h1>
+
+        <p>
+          Food Waste Prevention
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- ADD INSIDE EXISTING STYLE -->
+<!-- ====================================== -->
+
+<style>
+
+  .dashboard-stat{
+
+    text-align:center;
+
+  }
+
+  .dashboard-stat h1{
+
+    font-size:3.2rem;
+
+    color:#80ed99;
+
+    margin-bottom:14px;
+
+  }
+
+  .ai-insights-panel{
+
+    border-left:5px solid #4CAF50;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(76,175,80,0.14),
+      rgba(0,188,212,0.08)
+    );
+
+  }
+
+  .market-panel{
+
+    border-left:5px solid #00BCD4;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(0,188,212,0.14),
+      rgba(76,175,80,0.08)
+    );
+
+  }
+
+  .farmer-alert-panel{
+
+    border-left:5px solid orange;
+
+    background:
+    linear-gradient(
+      90deg,
+      rgba(255,152,0,0.15),
+      rgba(255,87,34,0.08)
+    );
+
+  }
+
+  .farmer-alert-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:18px;
+
+    line-height:1.8;
+
+  }
+
+  .insight-item{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.06);
+
+    margin-bottom:18px;
+
+    line-height:1.8;
+
+  }
+
+</style>
+
+<!-- ====================================== -->
+<!-- ADD BELOW EXISTING SCRIPT -->
+<!-- ====================================== -->
+
+<script>
+
+  // =========================================
+  // AI FARMER INSIGHTS
+  // =========================================
+
+  function renderFarmerInsights(){
+
+    const container =
+    document.getElementById(
+      "farmerInsightsContainer"
+    );
+
+    container.innerHTML = "";
+
+    const insights = [
+
+      "📈 AI predicts strong tomato demand in Bangalore markets.",
+
+      "🚛 Shared logistics available to reduce transportation costs.",
+
+      "🌧 Weather intelligence suggests harvesting within 2 days.",
+
+      "💰 Mysore onion market prices expected to increase.",
+
+      "🧊 Freshness monitoring recommends urgent delivery optimization."
+
+    ];
+
+    insights.forEach(insight => {
+
+      container.innerHTML +=
+      `
+      <div class="insight-item">
+
+        ${insight}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderFarmerInsights();
+
+  // =========================================
+  // FARMER ALERTS
+  // =========================================
+
+  function renderFarmerAlerts(){
+
+    const container =
+    document.getElementById(
+      "farmerAlertContainer"
+    );
+
+    container.innerHTML = "";
+
+    const alerts = [
+
+      "🚨 Emergency buyer request detected for tomatoes.",
+
+      "📈 Bangalore vegetable demand increased by 22%.",
+
+      "⚡ AI freshness warning activated for leafy vegetables.",
+
+      "🚛 Shared transport opportunity available nearby.",
+
+      "🌾 AI recommends harvesting onions tomorrow morning."
+
+    ];
+
+    alerts.forEach(alertItem => {
+
+      container.innerHTML +=
+      `
+      <div class="farmer-alert-item">
+
+        ${alertItem}
+
+      </div>
+      `;
+
+    });
+
+  }
+
+  renderFarmerAlerts();
+
+</script>
